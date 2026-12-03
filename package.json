@@ -1,0 +1,14 @@
+{
+  "name": "ember-burrow2",
+  "productName": "Starlit Burrow",
+  "version": "0.1.0",
+  "description": "黑兔子的桌面小窝",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^39.0.0"
+  }
+}
