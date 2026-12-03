@@ -75,7 +75,7 @@
     if (id) return list.find((t) => t.id === id && t.state === 'rest') || null;
     const avail = list.filter((t) => t.state === 'rest');
     if (!avail.length) return null;
-    return Nest.forced('toy', () => avail[Math.floor(Math.random() * avail.length)]);
+    return avail[Math.floor(Math.random() * avail.length)];
   }
 
   const handles = list.map((t) => P.handle(t, {

@@ -153,7 +153,7 @@
       }
       if (this.groggyUntil > Nest.clock) { this.drowsyThing(); return true; }
       const m = Nest.minutes();
-      if (m >= 13 * 60 && m < 16 * 60 && Nest.roll(0.04, 'nap')) {
+      if (m >= 13 * 60 && m < 16 * 60 && Nest.roll(0.04)) {
         this.napUntil = Nest.clock + rnd(180, 480);
         this.goBed();
         return true;
@@ -171,7 +171,7 @@
       const steps = [{ img: 'loaf', d: 0.3, sq: 2 }];
       for (let n = Math.floor(rnd(2, 4)); n > 0; n--) steps.push(...this.nod('loaf'));
       this.play(steps, () => {
-        if (this.alert < 25 && Nest.roll(0.4, 'dozeOff')) return this.sleepHere();
+        if (this.alert < 25 && Nest.roll(0.4)) return this.sleepHere();
         this.idle(rnd(1, 2));
       });
     }
@@ -180,7 +180,7 @@
       this.doThing(Nest.pick([
         ['drowsySit', 8], ['loaf', 6], [Nest.room.lit ? 'fire' : 'waitFire', 6],
         [Nest.room.curt === 'open' ? 'window' : 'peek', 3], ['wander', 4],
-      ], 'drowsy'));
+      ]));
     }
 
     drowsySit() {
@@ -234,7 +234,7 @@
       if (Nest.clock > this.jerkAt) { this.jerkAt = Nest.clock + rnd(8, 25); this.sqv += 1.6; }
       if (!this.sleepPose && !this.fluffy && Nest.clock > this.deepAt) {
         this.deepAt = Infinity;
-        if (Nest.roll(0.6, 'deep')) { this.sleepPose = Nest.pick([['flop', 1], ['flop_long', 1]], 'flop'); this.sqv += 2; }
+        if (Nest.roll(0.6)) { this.sleepPose = Nest.pick([['flop', 1], ['flop_long', 1]]); this.sqv += 2; }
       }
       if (this.floorWakeAt && Nest.clock > this.floorWakeAt) return this.creepToBed();
       if (this.selfWakeDue()) return this.wakeSelf();
@@ -251,7 +251,7 @@
     }
 
     tuckBack(startImg = 'sleep') {
-      const h = this.head(), tuck = Nest.pick(TUCKS, 'tuck');
+      const h = this.head(), tuck = Nest.pick(TUCKS);
       const steps = [{ img: startImg, d: 0.24, wig: 1 }];
       if (tuck === 'turn') steps.push({ img: 'loaf', d: 0.15, sq: 1.5 }, { img: 'sleep', d: 0.55, sq: -1, fn: () => { this.face = -this.face; Nest.fx.dots(h.x, h.y); } });
       else steps.push({ img: tuck, d: 0.6, sq: 1.5, fn: () => Nest.fx.dots(h.x, h.y) });
@@ -290,11 +290,11 @@
     }
 
     lightChanged(strong) {
-      if (this.sleeping()) this.disturbed(Nest.roll(0.15 + 0.25 * strong, 'lightWake'), 'light');
+      if (this.sleeping()) this.disturbed(Nest.roll(0.15 + 0.25 * strong), 'light');
     }
 
     heardThud(x) {
-      if (this.sleeping() && Math.abs(x - this.x) < 20) this.disturbed(Nest.roll(0.45, 'thudWake'), 'thud');
+      if (this.sleeping() && Math.abs(x - this.x) < 20) this.disturbed(Nest.roll(0.45), 'thud');
     }
 
     disturbed(wake, how) {

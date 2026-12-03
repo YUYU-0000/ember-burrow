@@ -78,7 +78,7 @@
       }
 
       const fresh = pool.filter(([k]) => !this.recent.includes(k));
-      const choice = Nest.pick(fresh.length ? fresh : pool, 'act');
+      const choice = Nest.pick(fresh.length ? fresh : pool);
       this.recent.push(choice);
       if (this.recent.length > 3) this.recent.shift();
       this.restStreak = REST_ACTS.includes(choice) ? this.restStreak + 1 : 0;
@@ -133,7 +133,7 @@
     }
 
     binky(n = Nest.pick([[1, 2], [2, 1]])) {
-      const leap = Nest.pick([['leap', 1], ['leap_tuck', 1]], 'leap');
+      const leap = Nest.pick([['leap', 1], ['leap_tuck', 1]]);
       const once = [
         { img: 'sit', d: 0.12, sq: 2.5 },
         { img: leap, d: 0.42, dy: (t) => Math.sin(Math.PI * t / 0.42) * 9, fn: () => { if (Math.random() < 0.5) this.face = -this.face; } },
@@ -156,7 +156,7 @@
     }
 
     flop() {
-      const look = Nest.pick([['flop', 1], ['flop_long', 1]], 'flop');
+      const look = Nest.pick([['flop', 1], ['flop_long', 1]]);
       const dur = this.mood === 'lively' ? rnd(3, 5.2) : rnd(4.5, 7.2);
       this.play([
         { img: 'sit', d: 0.2 },
@@ -171,10 +171,10 @@
         if (!Nest.room.lit) return this.waitFire();
         this.face = Math.random() < 0.5 ? 1 : -1;
         this.warming = true;
-        const how = this.fluffy ? 'warm' : Nest.pick([['warm', 2], ['flop', 1]], 'fireDo');
+        const how = this.fluffy ? 'warm' : Nest.pick([['warm', 2], ['flop', 1]]);
         const dur = this.mood === 'lively' ? rnd(3.5, 6) : rnd(5, 8.5);
         if (how === 'flop') {
-          const look = Nest.pick([['flop', 1], ['flop_long', 1]], 'flop');
+          const look = Nest.pick([['flop', 1], ['flop_long', 1]]);
           return this.play([
             { img: 'sit', d: 0.2 },
             { img: look, d: dur, sq: 3, fn: () => Nest.fx.dust(this.x, this.y, 3) },
@@ -233,7 +233,7 @@
     }
 
     glanceAt(tx) {
-      if (this.sleepBusy() || this.state !== 'idle' || Nest.clock < this.envCoolUntil || !Nest.roll(0.32, 'envGlance')) return;
+      if (this.sleepBusy() || this.state !== 'idle' || Nest.clock < this.envCoolUntil || !Nest.roll(0.32)) return;
       this.envCoolUntil = Nest.clock + rnd(16, 24);
       this.face = tx >= this.x ? 1 : -1;
       this.play([{ img: 'twitch', d: 0.24, sq: 1 }, { img: 'sit', d: 0.55 }]);
@@ -302,7 +302,7 @@
         this.cold = Math.max(0, this.cold - 8);
         return this.play([{ img: 'blink', d: 0.85, sq: 1.5, fn: () => Nest.fx.heart(h.x, h.y) }, { img: 'sit', d: 0.2 }]);
       }
-      const how = Nest.pick([['love', 4], ['twitch', 2.5], ['binky', 2], ['wash', 1.5]], 'poke');
+      const how = Nest.pick([['love', 4], ['twitch', 2.5], ['binky', 2], ['wash', 1.5]]);
       if (how === 'love') return this.play([{ img: 'happy', d: 0.85, sq: 2, fn: () => Nest.fx.heart(h.x, h.y) }, { img: 'sit', d: 0.2 }]);
       this[how]();
     }

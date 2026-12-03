@@ -70,7 +70,7 @@
         Nest.emit('giftClosed', i);
         return true;
       }
-      const kind = Nest.pick(ITEMS, 'gift');
+      const kind = Nest.pick(ITEMS);
       open(i, kind, 3.8);
       Nest.emit('giftOpened', i, kind);
       return true;

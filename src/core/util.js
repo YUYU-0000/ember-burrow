@@ -19,11 +19,8 @@
   Nest.on = (name, fn) => { (listeners[name] ||= []).push(fn); };
   Nest.emit = (name, ...a) => { for (const fn of listeners[name] || []) fn(...a); };
 
-  Nest.force = {};
-  Nest.roll = (p, key) => (key && key in Nest.force ? Nest.force[key] : Math.random() < p);
-  Nest.forced = (key, fallback) => (key in Nest.force ? Nest.force[key] : fallback());
-  Nest.pick = (opts, key) => {
-    if (key && key in Nest.force) return Nest.force[key];
+  Nest.roll = (p) => Math.random() < p;
+  Nest.pick = (opts) => {
     let r = Math.random() * opts.reduce((s, o) => s + o[1], 0);
     return opts.find((o) => (r -= o[1]) < 0)[0];
   };

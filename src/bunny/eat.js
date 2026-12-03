@@ -65,7 +65,7 @@
         const steps = [];
         if (!tin.open) steps.push({ img: 'reach', d: 0.4, sq: 1 }, { img: 'reach', d: 0.3, sq: 2, fn: () => F.openTin() });
         steps.push({ img: 'reach', d: 0.35, sq: 1, fn: () => { if (F.takeOne()) this.eating = 'cookie'; else this.gone(); } }, ...this.chew());
-        const wantSip = Nest.roll(0.35, 'sip');
+        const wantSip = Nest.roll(0.35);
         this.play(steps, this.guard(() => {
           const m = F.milk;
           if (!wantSip || !this.milkNear(m)) return this.idle();

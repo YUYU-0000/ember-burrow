@@ -1,8 +1,7 @@
 (() => {
-  const params = new URLSearchParams(location.search);
   Nest.minutes = () => {
-    if (!params.has('hour')) { const d = new Date(); return d.getHours() * 60 + d.getMinutes() + d.getSeconds() / 60; }
-    return (+params.get('hour') * 60 + Nest.clock * (+params.get('warp') || 0)) % 1440;
+    const d = new Date();
+    return d.getHours() * 60 + d.getMinutes() + d.getSeconds() / 60;
   };
   Nest.clock = 0;
 
@@ -62,11 +61,6 @@
   }
 
   Nest.loadAll().then(() => {
-    if (params.has('preview')) {
-      window.__step = (dt) => { update(dt); render(); };
-      window.__ready = true;
-      return;
-    }
     update(0);
     render();
     if (window.desk) window.desk.ready();

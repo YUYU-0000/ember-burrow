@@ -29,13 +29,13 @@
 
     thinkWarm() {
       if (this.fluffy && this.cold < 25) { this.shakeOff(() => this.idle(0.3)); return true; }
-      if (!this.fluffy && this.cold > 70 && Nest.roll(0.4, 'cold')) { this.fluffUp(() => this.idle(0.5)); return true; }
-      if (!this.fluffy && Nest.roll(0.025, 'burst')) { this.cold = 75; this.fluffUp(() => this.idle(0.5)); return true; }
+      if (!this.fluffy && this.cold > 70 && Nest.roll(0.4)) { this.fluffUp(() => this.idle(0.5)); return true; }
+      if (!this.fluffy && Nest.roll(0.025)) { this.cold = 75; this.fluffUp(() => this.idle(0.5)); return true; }
       return false;
     }
 
     fluffUp(then) {
-      const heavy = Nest.roll(Nest.room.night() || this.watching ? 0.7 : 0.35, 'heavy');
+      const heavy = Nest.roll(Nest.room.night() || this.watching ? 0.7 : 0.35);
       this.play([
         { img: 'sit', d: 0.15 },
         { img: 'sit', d: 0.5, wig: 1 },

@@ -24,7 +24,7 @@
   function error(e) {
     const where = String(e && e.stack || '').split('\n').find((l) => /\.js:\d+/.test(l)) || '';
     const file = (where.match(/([\w.]+\.js):(\d+)/) || []).slice(1).join(' 第 ');
-    add('报错', `程序出错了${file ? `（${file} 行）` : ''}［${(e && e.message) || e}］`);
+    add('报错', `程序出错了${file ? `（${file} 行）` : ''} [${(e && e.message) || e}]`);
   }
   window.addEventListener('error', (ev) => error(ev.error || ev.message));
   window.addEventListener('unhandledrejection', (ev) => error(ev.reason));
@@ -39,7 +39,7 @@
       bits.push(`第${c.si + 1}/${c.steps ? c.steps.length : 0}步 ${c.pose} 接着=${next}`);
     }
     if (c.state === 'hop') bits.push(`去=${Math.round(c.tx)},${Math.round(c.ty)}`);
-    return `兔子在${DOING[c.state] || c.state}，${Math.round(sec)} 秒没挪地方［${bits.join(' ')}］`;
+    return `兔子在${DOING[c.state] || c.state}，${Math.round(sec)} 秒没挪地方 [${bits.join(' ')}]`;
   }
 
   let seen = null;

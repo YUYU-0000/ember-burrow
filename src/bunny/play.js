@@ -82,13 +82,13 @@
 
     openGift() {
       const boxes = Nest.gifts.BOXES;
-      const boxIdx = Nest.forced('giftBox', () => Math.floor(Math.random() * boxes.length));
+      const boxIdx = Math.floor(Math.random() * boxes.length);
       const box = boxes[boxIdx];
       this.goTo(clamp(box.x - 5, 76, 102), 77, this.guard(() => {
         const opened = Nest.gifts.current();
         if (opened && opened.boxIdx === boxIdx) return this.watchOpenGift(boxIdx, box, opened.kind);
         this.face = box.x + box.w / 2 >= this.x ? 1 : -1;
-        const kind = Nest.pick(Nest.gifts.ITEMS, 'gift');
+        const kind = Nest.pick(Nest.gifts.ITEMS);
         this.play([
           { img: 'sit', d: 0.25 },
           { img: 'gift_open', d: 0.4, sq: 1.5, fn: () => {
@@ -119,7 +119,7 @@
       Nest.after(0.45, () => {
         if (seq !== this.giftSeq || !this.free() || Nest.clock < this.giftCoolUntil) return;
         const cur = Nest.gifts.current();
-        if (!cur || !Nest.roll(burst >= 2 ? 0.65 : 0.36, 'giftNotice')) return;
+        if (!cur || !Nest.roll(burst >= 2 ? 0.65 : 0.36)) return;
         this.giftCoolUntil = Nest.clock + Nest.rnd(16, 26);
         this.reactToGift(cur);
       }, this);
@@ -151,10 +151,10 @@
     toyPlayed(toy) {
       if (!this.free() || Nest.clock < this.toyCoolUntil) return;
       const c = toy.center(), dist = Math.hypot(c.x - this.x, c.y - this.y);
-      if (dist > 40 || !Nest.roll(0.4, 'toyNotice')) return;
+      if (dist > 40 || !Nest.roll(0.4)) return;
       this.toyCoolUntil = Nest.clock + Nest.rnd(14, 22);
       this.interrupt();
-      if (dist > 22 && Nest.roll(0.5, 'toyChase')) {
+      if (dist > 22 && Nest.roll(0.5)) {
         this.face = c.x >= this.x ? 1 : -1;
         return this.play([{ img: 'twitch', d: 0.24, sq: 1 }, { img: 'sit', d: 0.45 }]);
       }

@@ -78,7 +78,7 @@
   copy.onclick = async () => {
     let ok = false;
     try { ok = await desk.copy(Nest.log.text() || '没有记录'); } catch (e) { Nest.log.error(e); }
-    copy.textContent = ok ? '好啦' : '哎呀';
+    copy.textContent = ok ? '已复制' : '失败';
     setTimeout(() => { copy.textContent = '复制'; }, 1200);
   };
   clear.onclick = () => {
@@ -107,12 +107,12 @@
   mUpdate.onclick = async () => {
     if (mUpdate.disabled) return;
     mUpdate.disabled = true;
-    mUpdate.textContent = '收拾';
+    mUpdate.textContent = '更新中';
     const r = await desk.update();
-    if (r.ok) { mUpdate.textContent = '好啦'; return; }
+    if (r.ok) { mUpdate.textContent = '完成'; return; }
     note.textContent = `更新失败：${r.msg}（截图发给鱼鱼，点这里关掉）`;
     note.hidden = false;
-    mUpdate.textContent = '哎呀';
+    mUpdate.textContent = '失败';
     setTimeout(() => { mUpdate.textContent = '更新'; mUpdate.disabled = false; }, 3000);
   };
 })();

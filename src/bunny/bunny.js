@@ -115,7 +115,7 @@
       this.ty = clamp(ty, minY, Y_FRONT);
       this.then = then;
       this.gait = GAIT[gait || this.pickGait()];
-      this.leapImg = Nest.pick([['leap', 1], ['leap_tuck', 1]], 'leap');
+      this.leapImg = Nest.pick([['leap', 1], ['leap_tuck', 1]]);
       if (Math.abs(this.tx - this.x) > 0.5) this.face = this.tx > this.x ? 1 : -1;
     }
 
@@ -195,10 +195,8 @@
       this.heldLast = { x: Nest.hand.x, y: Nest.hand.y };
       this.then = null; this.done = null;
       this.hook('stop');
-      this.heldKind = Nest.forced('heldKind', () => {
-        const list = this.fluffy ? HELD_FLUFFY : HELD_NORMAL;
-        return list[Math.floor(Math.random() * list.length)];
-      });
+      const list = this.fluffy ? HELD_FLUFFY : HELD_NORMAL;
+      this.heldKind = list[Math.floor(Math.random() * list.length)];
       if (this.heldKind === 'stun' || this.heldKind === 'fluff_stun') Nest.fx.exclaim(Nest.hand.x + this.face * 3, Nest.hand.y - 5);
       Nest.fx.clear('dizzy');
       this.lastDizzy = -9;
