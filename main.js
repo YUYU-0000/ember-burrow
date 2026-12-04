@@ -1,10 +1,11 @@
-const { app, BrowserWindow, ipcMain, screen, powerMonitor, clipboard, net, nativeImage } = require('electron');
+const { app, BrowserWindow, ipcMain, screen, powerMonitor, clipboard, net } = require('electron');
 const { execFile } = require('child_process');
 const path = require('path');
 const fs = require('fs');
 const os = require('os');
 
-if (process.platform === 'win32') app.setAppUserModelId('starlit-burrow');
+const APP_ID = 'starlit-burrow.v2';
+if (process.platform === 'win32') app.setAppUserModelId(APP_ID);
 
 const W = 288 + 8;
 const H = 216 + 8;
@@ -56,7 +57,7 @@ function reveal(focus) {
 
 function createWindow() {
   const prefs = loadPrefs();
-  const appIcon = nativeImage.createFromPath(path.join(__dirname, 'assets', 'icon.png'));
+  const iconFile = path.join(__dirname, 'assets', process.platform === 'win32' ? 'icon.ico' : 'icon.png');
   win = new BrowserWindow({
     ...startPos(prefs),
     width: W,
@@ -68,14 +69,22 @@ function createWindow() {
     fullscreenable: false,
     backgroundColor: '#2a1a10',
     title: 'Starlit Burrow',
-    icon: appIcon,
+    icon: iconFile,
     show: false,
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
       contextIsolation: true,
     },
   });
-  win.setIcon(appIcon);
+  if (process.platform === 'win32') {
+    win.setAppDetails({
+      appId: APP_ID,
+      appIconPath: iconFile,
+      appIconIndex: 0,
+      relaunchCommand: `"${process.execPath}" "${__dirname}"`,
+      relaunchDisplayName: 'Starlit Burrow',
+    });
+  }
   setPinned(prefs.pinned ?? true);
   win.setMenu(null);
   win.loadFile('index.html');
