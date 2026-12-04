@@ -1,4 +1,4 @@
-const { app, BrowserWindow, ipcMain, screen, powerMonitor, clipboard, net } = require('electron');
+const { app, BrowserWindow, ipcMain, screen, powerMonitor, clipboard, net, nativeImage } = require('electron');
 const { execFile } = require('child_process');
 const path = require('path');
 const fs = require('fs');
@@ -56,6 +56,7 @@ function reveal(focus) {
 
 function createWindow() {
   const prefs = loadPrefs();
+  const appIcon = nativeImage.createFromPath(path.join(__dirname, 'assets', 'icon.png'));
   win = new BrowserWindow({
     ...startPos(prefs),
     width: W,
@@ -67,12 +68,14 @@ function createWindow() {
     fullscreenable: false,
     backgroundColor: '#2a1a10',
     title: 'Starlit Burrow',
+    icon: appIcon,
     show: false,
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
       contextIsolation: true,
     },
   });
+  win.setIcon(appIcon);
   setPinned(prefs.pinned ?? true);
   win.setMenu(null);
   win.loadFile('index.html');
