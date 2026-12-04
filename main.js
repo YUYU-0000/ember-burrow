@@ -148,7 +148,7 @@ ipcMain.handle('app:toggleAutoStart', () => {
   return on;
 });
 
-const ZIP_URL = 'https://codeload.github.com/YUYU-0000/ember-burrow/zip/refs/heads/main';
+const ZIP_URL = 'https://codeload.github.com/YUYU-0000/ember-burrow2/zip/refs/heads/main';
 const quote = (s) => `'${s.replace(/'/g, "''")}'`;
 function powershell(cmd) {
   return new Promise((ok, bad) => execFile('powershell.exe',
@@ -180,8 +180,8 @@ ipcMain.handle('app:update', async () => {
       await powershell(`Expand-Archive -Force -LiteralPath ${quote(zip)} -DestinationPath ${quote(out)}`);
     } catch (e) { throw new Error(`解压失败：${e.message}`); }
     try {
-      await powershell(`$d=(Get-ChildItem -LiteralPath ${quote(out)} -Directory | Select-Object -First 1).FullName; ` +
-        `Copy-Item -Recurse -Force -Path (Join-Path $d '*') -Destination ${quote(__dirname)}`);
+      await powershell(`Copy-Item -Recurse -Force -Path (Join-Path ${quote(path.join(out, 'ember-burrow2-main'))} '*') ` +
+        `-Destination ${quote(__dirname)}`);
     } catch (e) { throw new Error(`换文件失败：${e.message}`); }
 
     const args = process.argv.slice(1).filter((a) => a !== UPDATED);

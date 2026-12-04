@@ -10,8 +10,5 @@
   },
   "devDependencies": {
     "electron": "^39.0.0"
-  },
-  "allowScripts": {
-    "electron": true
   }
 }
