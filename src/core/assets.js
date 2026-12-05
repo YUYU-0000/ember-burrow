@@ -44,7 +44,7 @@ window.Nest = {};
     return new Promise((ok, bad) => {
       const im = new Image();
       im.onload = () => { img[name] = im; ok(); };
-      im.onerror = () => bad(new Error(`缺图 ${rel}.png`));
+      im.onerror = () => bad(new Error(`找不到图片 ${rel}.png`));
       im.src = `assets/${rel}.png`;
     });
   }

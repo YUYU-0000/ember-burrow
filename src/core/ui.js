@@ -110,7 +110,7 @@
     mUpdate.textContent = '收拾';
     const r = await desk.update();
     if (r.ok) { mUpdate.textContent = '完成'; return; }
-    note.textContent = `更新失败了，截个图发给鱼鱼吧\n${r.msg}`;
+    note.textContent = `更新失败了，老大截个图发给我一下\n${r.msg}`;
     note.hidden = false;
     mUpdate.textContent = '失败';
     setTimeout(() => { mUpdate.textContent = '更新'; mUpdate.disabled = false; }, 3000);

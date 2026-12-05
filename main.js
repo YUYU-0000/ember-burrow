@@ -166,7 +166,7 @@ async function download(file) {
       await powershell(`[Net.ServicePointManager]::SecurityProtocol='Tls12'; ` +
         `Invoke-WebRequest -UseBasicParsing -Uri ${quote(ZIP_URL)} -OutFile ${quote(file)}`);
     } catch (e2) {
-      throw new Error(`下载不下来：${e.message}；${e2.message}`);
+      throw new Error(`下载失败：${e.message}；${e2.message}`);
     }
   }
 }

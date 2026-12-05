@@ -31,15 +31,15 @@
 
   function describe(c, sec) {
     const h = Math.floor(Nest.minutes() / 60), m = Math.floor(Nest.minutes() % 60);
-    const bits = [`state=${c.state}`, `x=${Math.round(c.x)}`, `y=${Math.round(c.y)}`, `屋里${pad(h)}:${pad(m)}`,
-      c.fluffy ? `炸毛${c.heavy ? '厉害' : '微微'}` : '平时', `冷=${Math.round(c.cold)}`];
+    const bits = [`state=${c.state}`, `x=${Math.round(c.x)}`, `y=${Math.round(c.y)}`, `time=${pad(h)}:${pad(m)}`,
+      `fluff=${c.fluffy ? (c.heavy ? 'heavy' : 'light') : 'none'}`, `cold=${Math.round(c.cold)}`];
     if (c.state === 'idle') bits.push(`wait=${(c.wait ?? NaN).toFixed(1)}`);
     if (c.state === 'act') {
       const next = c.done ? String(c.done).replace(/\s+/g, ' ').slice(0, 80) : '';
-      bits.push(`第${c.si + 1}/${c.steps ? c.steps.length : 0}步 ${c.pose} 接着=${next}`);
+      bits.push(`step=${c.si + 1}/${c.steps ? c.steps.length : 0} ${c.pose} next=${next}`);
     }
-    if (c.state === 'hop') bits.push(`去=${Math.round(c.tx)},${Math.round(c.ty)}`);
-    return `兔子在${DOING[c.state] || c.state}，${Math.round(sec)} 秒没挪地方 [${bits.join(' ')}]`;
+    if (c.state === 'hop') bits.push(`to=${Math.round(c.tx)},${Math.round(c.ty)}`);
+    return `卡住了：兔子在${DOING[c.state] || c.state}，${Math.round(sec)} 秒没动 [${bits.join(' ')}]`;
   }
 
   let seen = null;
@@ -51,7 +51,7 @@
     if (seen.t >= STUCK_SEC && !seen.told) { seen.told = true; add('卡住', describe(c, seen.t)); }
   }
 
-  const text = () => list.map((r) => `${r.time} ${r.kind}${r.times > 1 ? `（又出了 ${r.times - 1} 次）` : ''}：${r.text}`).join('\n');
+  const text = () => list.map((r) => `${r.time} ${r.kind}${r.times > 1 ? ` ×${r.times}` : ''}：${r.text}`).join('\n');
 
   Nest.log = {
     add, error, watch, text,
