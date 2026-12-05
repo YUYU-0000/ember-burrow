@@ -107,7 +107,7 @@
   mUpdate.onclick = async () => {
     if (mUpdate.disabled) return;
     mUpdate.disabled = true;
-    mUpdate.textContent = '更新中';
+    mUpdate.textContent = '收拾';
     const r = await desk.update();
     if (r.ok) { mUpdate.textContent = '完成'; return; }
     note.textContent = `更新失败：${r.msg}（截图发给鱼鱼，点这里关掉）`;

@@ -4,7 +4,7 @@ const path = require('path');
 const fs = require('fs');
 const os = require('os');
 
-const APP_ID = 'starlit-burrow.v2';
+const APP_ID = 'starlit-burrow.v3';
 if (process.platform === 'win32') app.setAppUserModelId(APP_ID);
 
 const W = 288 + 8;
@@ -148,7 +148,7 @@ ipcMain.handle('app:toggleAutoStart', () => {
   return on;
 });
 
-const ZIP_URL = 'https://codeload.github.com/YUYU-0000/ember-burrow2/zip/refs/heads/main';
+const ZIP_URL = 'https://codeload.github.com/YUYU-0000/ember-burrow/zip/refs/heads/main';
 const quote = (s) => `'${s.replace(/'/g, "''")}'`;
 function powershell(cmd) {
   return new Promise((ok, bad) => execFile('powershell.exe',
@@ -180,7 +180,8 @@ ipcMain.handle('app:update', async () => {
       await powershell(`Expand-Archive -Force -LiteralPath ${quote(zip)} -DestinationPath ${quote(out)}`);
     } catch (e) { throw new Error(`解压失败：${e.message}`); }
     try {
-      await powershell(`Copy-Item -Recurse -Force -Path (Join-Path ${quote(path.join(out, 'ember-burrow2-main'))} '*') ` +
+      const top = fs.readdirSync(out, { withFileTypes: true }).find((d) => d.isDirectory()).name;
+      await powershell(`Copy-Item -Recurse -Force -Path (Join-Path ${quote(path.join(out, top))} '*') ` +
         `-Destination ${quote(__dirname)}`);
     } catch (e) { throw new Error(`换文件失败：${e.message}`); }
 

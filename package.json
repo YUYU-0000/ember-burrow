@@ -8,6 +8,9 @@
   "scripts": {
     "start": "electron ."
   },
+  "allowScripts": {
+    "electron": true
+  },
   "devDependencies": {
     "electron": "^39.0.0"
   }
