@@ -159,7 +159,7 @@ function powershell(cmd) {
 async function download(file) {
   try {
     const res = await net.fetch(ZIP_URL);
-    if (!res.ok) throw new Error(`状态 ${res.status}`);
+    if (!res.ok) throw new Error(`网络错误 ${res.status}`);
     fs.writeFileSync(file, Buffer.from(await res.arrayBuffer()));
   } catch (e) {
     try {
@@ -183,7 +183,7 @@ ipcMain.handle('app:update', async () => {
       const top = fs.readdirSync(out, { withFileTypes: true }).find((d) => d.isDirectory()).name;
       await powershell(`Copy-Item -Recurse -Force -Path (Join-Path ${quote(path.join(out, top))} '*') ` +
         `-Destination ${quote(__dirname)}`);
-    } catch (e) { throw new Error(`换文件失败：${e.message}`); }
+    } catch (e) { throw new Error(`覆盖文件失败：${e.message}`); }
 
     const args = process.argv.slice(1).filter((a) => a !== UPDATED);
     setTimeout(() => { app.relaunch({ args: [...args, UPDATED] }); app.quit(); }, 600);

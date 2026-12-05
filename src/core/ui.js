@@ -56,12 +56,12 @@
       const row = document.createElement('div');
       row.className = 'logRow';
       const head = document.createElement('b');
-      head.textContent = `${r.time} ${r.kind}${r.times > 1 ? `，又出了 ${r.times - 1} 次` : ''}`;
+      head.textContent = `${r.time} ${r.kind}${r.times > 1 ? ` ×${r.times}` : ''}`;
       const body = document.createElement('span');
       body.textContent = r.text;
       row.append(head, body);
       return row;
-    }) : [Object.assign(document.createElement('div'), { className: 'logRow empty', textContent: '没有记录，兔子好好的' })]));
+    }) : [Object.assign(document.createElement('div'), { className: 'logRow empty', textContent: '还没有记录' })]));
     prev.disabled = page === 0;
     next.disabled = page >= pages - 1;
   }
@@ -110,7 +110,7 @@
     mUpdate.textContent = '收拾';
     const r = await desk.update();
     if (r.ok) { mUpdate.textContent = '完成'; return; }
-    note.textContent = `更新失败：${r.msg}（截图发给鱼鱼，点这里关掉）`;
+    note.textContent = `更新失败了，截个图发给鱼鱼吧\n${r.msg}`;
     note.hidden = false;
     mUpdate.textContent = '失败';
     setTimeout(() => { mUpdate.textContent = '更新'; mUpdate.disabled = false; }, 3000);

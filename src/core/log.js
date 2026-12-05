@@ -24,7 +24,7 @@
   function error(e) {
     const where = String(e && e.stack || '').split('\n').find((l) => /\.js:\d+/.test(l)) || '';
     const file = (where.match(/([\w.]+\.js):(\d+)/) || []).slice(1).join(' 第 ');
-    add('报错', `程序出错了${file ? `（${file} 行）` : ''} [${(e && e.message) || e}]`);
+    add('报错', `出错了：${(e && e.message) || e}${file ? `（${file} 行）` : ''}`);
   }
   window.addEventListener('error', (ev) => error(ev.error || ev.message));
   window.addEventListener('unhandledrejection', (ev) => error(ev.reason));
